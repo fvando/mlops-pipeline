@@ -69,6 +69,10 @@ def main(tests_passed=False):
                 for run in p.runs[1:]:run.text=""
             else:p.add_run(value)
     # Replace the existing image relationships, retaining the original paragraph layout.
+    # Drop the old image parts first: python-docx reuses their part names on save
+    # otherwise, so the stale bytes would end up back in the zip under image1.png etc.
+    for rid in [rid for rid, rel in d.part.rels.items() if "image" in rel.reltype]:
+        d.part.drop_rel(rid)
     pictures = iter(["architecture.png","clusters.png","silhouette.png"])
     for p in d.paragraphs:
         if p._p.xpath(".//w:drawing"):
