@@ -1,0 +1,43 @@
+{
+  "generated_at": "2026-12-11T16:22:49+00:00",
+  "python": "3.12.10",
+  "versions": {
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.8.0",
+    "geopy": "2.5.0",
+    "joblib": "1.5.3",
+    "matplotlib": "3.10.8"
+  },
+  "points": 300,
+  "cluster_counts": {
+    "0": 35,
+    "1": 69,
+    "2": 53,
+    "3": 67,
+    "4": 76
+  },
+  "test_point": [
+    -23.55,
+    -46.63
+  ],
+  "metrics": {
+    "metrics": {
+      "inertia": 189.224,
+      "silhouette_score": 0.291,
+      "n_clusters": 5
+    },
+    "sample_prediction": {
+      "cluster": 4,
+      "distance_km": 12.3773
+    }
+  },
+  "sha256": {
+    "data/raw/points.csv": "f4d44be5187917d54894ace768cca1453b5bd6dadc9ced6fff1b80d80589fdd9",
+    "outputs/metrics.json": "8e51132d4c8149c03b89844f10189255e8af4ce6b981d6bd6d3a1d00133c5ecb",
+    "docs/clusters.png": "3ade2f2f447b7ad085f2cf8f67231bb3ac08901188f075c5cb8d80725d5b5a92",
+    "docs/silhouette.png": "0d109238b4b597d36263f0e7e6b1de49f900797342da645e2e32e6cef192ccd2",
+    "docs/architecture.png": "72bc0274d802519b08c5b408beb71818d61912414f5fe236d55bcadd9576159b",
+    "models/kmeans.pkl": "a27a3b6fdf6b50a99288ddddb76bce39056865dd7333d21e910e9de1b757714c"
+  }
+}

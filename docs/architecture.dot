@@ -1,0 +1,21 @@
+digraph pipeline {
+  graph [rankdir=TB, bgcolor="white", pad=.25, nodesep=.35, ranksep=.45];
+  node [shape=box, style="rounded,filled", fontname="Arial", fontsize=11, color="#64748b", fillcolor="#f1f5f9"];
+  edge [color="#64748b", fontname="Arial", fontsize=10];
+  generate [label="generate_data.py\n300 pontos sintéticos"];
+  csv [label="data/raw/points.csv"];
+  main [label="main.py\nOrquestração", fillcolor="#dbeafe"];
+  data [label="src/data.py\nCSV + StandardScaler"];
+  train [label="src/train.py\nKMeans (k=5)"];
+  evaluate [label="src/evaluate.py\nInércia + Silhouette"];
+  predict [label="src/predict.py\nCluster + distância geodésica"];
+  json [label="outputs/metrics.json", fillcolor="#dcfce7"];
+  generate -> csv -> data;
+  main -> data [style=dashed,label="chama"];
+  data -> train [label="features"];
+  train -> evaluate [label="modelo"];
+  train -> predict [label="modelo"];
+  data -> predict [label="scaler"];
+  evaluate -> json; predict -> json;
+  {rank=same; evaluate; predict;}
+}
