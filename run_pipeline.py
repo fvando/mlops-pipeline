@@ -17,7 +17,7 @@ def main():
     for args in steps:
         print("\n> python " + " ".join(args), flush=True)
         subprocess.run([sys.executable, *args], cwd=ROOT, env=env, check=True)
-    print("\nPipeline, testes, relatórios e dashboard concluídos.")
+    print("\nPipeline, tests, reports and dashboard completed.")
 
 if __name__ == "__main__":
     main()

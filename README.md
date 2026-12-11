@@ -1,40 +1,40 @@
-# MLOps Pipeline — Clustering de regiões de entrega
+# MLOps Pipeline — Delivery Region Clustering
 
-**UTFPR | Especialização em Ciência de Dados | Avaliação de Desempenho**
+**UTFPR | Data Science Specialization | Performance Assessment**
 
-Implementação modular de um pipeline de Machine Learning para agrupamento de pontos geográficos com KMeans. O projeto preserva o contrato do exercício proposto e inclui uma camada complementar de automação, testes, rastreabilidade e documentação de resultados.
+Modular implementation of a Machine Learning pipeline for clustering geographic points with KMeans. The project preserves the contract of the proposed exercise and includes a complementary layer of automation, tests, traceability and results documentation.
 
 **GitHub:** [fvando/mlops-pipeline](https://github.com/fvando/mlops-pipeline)
 
-[Relatório PDF](docs/relatorio.pdf) · [Relatório Word](docs/relatorio.docx) · [Dashboard HTML](docs/dashboard.html) · [Notebook](notebooks/analysis.ipynb) · [Métricas JSON](outputs/metrics.json)
+[PDF Report](docs/relatorio.pdf) · [Word Report](docs/relatorio.docx) · [HTML Dashboard](docs/dashboard.html) · [Notebook](notebooks/analysis.ipynb) · [Metrics JSON](outputs/metrics.json)
 
-## 1. Objetivo e escopo
+## 1. Objective and scope
 
-O exercício consiste em transformar o código monolítico apresentado no notebook do professor em quatro módulos com responsabilidades independentes, usando a estrutura do [template Cookiecutter](https://github.com/weslleymoura/mlops-template).
+The exercise consists of transforming the monolithic code presented in the instructor's notebook into four modules with independent responsibilities, using the structure of the [Cookiecutter template](https://github.com/weslleymoura/mlops-template).
 
-A solução mantém as funções, o orquestrador `main.py`, o formato do JSON e os parâmetros de referência. Os complementos não são requisitos originais; foram acrescentados para facilitar a reprodução, a manutenção, a validação e a visualização do trabalho.
+The solution keeps the functions, the `main.py` orchestrator, the JSON format and the reference parameters. The supplementary items are not part of the original requirements; they were added to make it easier to reproduce, maintain, validate and visualize the work.
 
-| Obrigatório | Complementar |
+| Required | Supplementary |
 |---|---|
-| Carregamento, normalização, treino, avaliação e predição | Testes unitários e de integração |
-| Execução com `main.py` | Orquestração completa com `run_pipeline.py` |
-| Geração de `outputs/metrics.json` | Gráficos, modelo serializado e manifesto |
-| Repositório público `mlops-pipeline` | Relatórios Word/PDF, notebook e dashboard |
-| Entrega do identificador GitHub | Diagramas, Docker e GitHub Actions |
+| Loading, normalization, training, evaluation and prediction | Unit and integration tests |
+| Running with `main.py` | Full orchestration with `run_pipeline.py` |
+| Generating `outputs/metrics.json` | Charts, serialized model and manifest |
+| Public repository `mlops-pipeline` | Word/PDF reports, notebook and dashboard |
+| Submitting the GitHub identifier | Diagrams, Docker and GitHub Actions |
 
-## 2. Arquitetura
+## 2. Architecture
 
-### Pipeline de Machine Learning
+### Machine Learning pipeline
 
-![Arquitetura do pipeline](docs/architecture.svg)
+![Pipeline architecture](docs/architecture.svg)
 
-### Solução completa de MLOps
+### Complete MLOps solution
 
-![Arquitetura completa](docs/architecture-mlops.svg)
+![Complete architecture](docs/architecture-mlops.svg)
 
-Os diagramas estão disponíveis em [DOT editável](docs/architecture.dot), [SVG](docs/architecture.svg) e [PNG](docs/architecture.png), assim como a versão completa em [DOT](docs/architecture-mlops.dot), [SVG](docs/architecture-mlops.svg) e [PNG](docs/architecture-mlops.png).
+The diagrams are available as [editable DOT](docs/architecture.dot), [SVG](docs/architecture.svg) and [PNG](docs/architecture.png), as well as the complete version in [DOT](docs/architecture-mlops.dot), [SVG](docs/architecture-mlops.svg) and [PNG](docs/architecture-mlops.png).
 
-## 3. Estrutura do repositório
+## 3. Repository structure
 
 ```text
 mlops-pipeline/
@@ -89,25 +89,25 @@ mlops-pipeline/
 └── README.md
 ```
 
-## 4. Metodologia
+## 4. Methodology
 
-O dataset contém 300 pontos sintéticos de latitude e longitude, centrados na região de São Paulo. A geração utiliza semente 42, médias -23.55 e -46.63 e desvio padrão 0.15. As duas variáveis são normalizadas com StandardScaler e utilizadas no treinamento do KMeans com cinco clusters e random_state=42.
+The dataset contains 300 synthetic latitude/longitude points, centered on the São Paulo region. The generation uses seed 42, means -23.55 and -46.63 and standard deviation 0.15. The two variables are normalized with StandardScaler and used to train KMeans with five clusters and random_state=42.
 
-| Módulo | Função | Responsabilidade |
+| Module | Function | Responsibility |
 |---|---|---|
-| data.py | load_data(filepath) | Carregar as coordenadas do CSV em um array N × 2. |
-| data.py | prepare_features(points) | Normalizar as features e retornar o scaler. |
-| train.py | train_model(features, n_clusters=5, random_state=42) | Treinar e retornar o KMeans. |
-| evaluate.py | evaluate_model(model, features) | Calcular inércia, silhouette e número de clusters. |
-| predict.py | predict(model, scaler, lat, lng) | Predizer cluster e calcular distância geodésica ao centroide. |
+| data.py | load_data(filepath) | Load the coordinates from the CSV into an N × 2 array. |
+| data.py | prepare_features(points) | Normalize the features and return the scaler. |
+| train.py | train_model(features, n_clusters=5, random_state=42) | Train and return the KMeans model. |
+| evaluate.py | evaluate_model(model, features) | Compute inertia, silhouette and number of clusters. |
+| predict.py | predict(model, scaler, lat, lng) | Predict the cluster and compute the geodesic distance to the centroid. |
 
-O ponto de teste é (-23.55, -46.63). A predição usa o mesmo scaler do treino; o centroide é convertido de volta para as coordenadas originais antes do cálculo da distância.
+The test point is (-23.55, -46.63). The prediction uses the same scaler as training; the centroid is converted back to the original coordinates before the distance calculation.
 
-## 5. Instalação
+## 5. Installation
 
-Recomendado: **Python 3.12 (64 bits)**, Git e terminal. Python 3.10 não é compatível com todas as versões fixadas. Docker e a extensão Jupyter do VS Code são opcionais.
+Recommended: **Python 3.12 (64-bit)**, Git and a terminal. Python 3.10 is not compatible with all the pinned versions. Docker and the VS Code Jupyter extension are optional.
 
-Clone o repositório caso ainda não tenha uma cópia:
+Clone the repository if you don't already have a copy:
 
 ```bash
 git clone https://github.com/fvando/mlops-pipeline.git
@@ -132,32 +132,32 @@ python -m pip install --upgrade pip
 python -m pip install -r requirements-extras.txt
 ```
 
-No VS Code, selecione o interpretador da pasta `.venv` com **Python: Select Interpreter**. Para executar somente a atividade obrigatória, instale apenas `requirements.txt`.
+In VS Code, select the interpreter from the `.venv` folder with **Python: Select Interpreter**. To run only the required activity, install just `requirements.txt`.
 
-## 6. Execução
+## 6. Running the project
 
-### Execução completa (recomendada)
+### Full run (recommended)
 
-Na raiz do repositório, com o ambiente virtual ativo:
+From the repository root, with the virtual environment active:
 
 ```bash
 python run_pipeline.py
 ```
 
-O orquestrador utiliza o mesmo interpretador Python e interrompe a sequência se alguma etapa falhar.
+The orchestrator uses the same Python interpreter and stops the sequence if any step fails.
 
 ```mermaid
 flowchart TD
-    A[Gerar CSV] --> B[main.py]
+    A[Generate CSV] --> B[main.py]
     B --> C[metrics.json]
-    C --> D[Gerar gráficos, modelo e manifesto]
-    D --> E[Executar testes]
-    E -->|Aprovados| F[Gerar Word e PDF]
-    E -->|Falha| X[Interromper]
-    F --> G[Gerar dashboard HTML]
+    C --> D[Generate charts, model and manifest]
+    D --> E[Run tests]
+    E -->|Passed| F[Generate Word and PDF]
+    E -->|Failed| X[Stop]
+    F --> G[Generate HTML dashboard]
 ```
 
-### Execução mínima exigida pelo professor
+### Minimum run required by the instructor
 
 ```bash
 python -m pip install -r requirements.txt
@@ -165,9 +165,9 @@ python generate_data.py
 python main.py
 ```
 
-### Execução individual dos complementos
+### Running the supplementary steps individually
 
-Após gerar os dados e executar `main.py`:
+After generating the data and running `main.py`:
 
 ```bash
 python scripts/generate_artifacts.py
@@ -176,21 +176,21 @@ python scripts/generate_report.py
 python scripts/generate_dashboard.py
 ```
 
-A execução individual dos geradores não declara que os testes foram aprovados. Prefira o orquestrador para produzir evidências de uma execução validada.
+Running the generators individually does not state that the tests passed. Prefer the orchestrator to produce evidence of a validated run.
 
-## 7. Resultados de referência
+## 7. Reference results
 
-Resultados reproduzidos pela execução do modelo:
+Results reproduced by running the model:
 
-| Métrica | Referência | Obtido na validação |
+| Metric | Reference | Obtained in validation |
 |---|---:|---:|
-| Inércia | 189.224 | 189.224 |
+| Inertia | 189.224 | 189.224 |
 | Silhouette score | 0.291 | 0.291 |
-| Número de clusters | 5 | 5 |
-| Cluster previsto | 4 | 4 |
-| Distância ao centroide (km) | 12.3773 | 12.3773 |
+| Number of clusters | 5 | 5 |
+| Predicted cluster | 4 | 4 |
+| Distance to centroid (km) | 12.3773 | 12.3773 |
 
-O ficheiro `outputs/metrics.json` é calculado pelo pipeline, não preenchido manualmente:
+The `outputs/metrics.json` file is computed by the pipeline, not filled in manually:
 
 ```json
 {
@@ -206,9 +206,9 @@ O ficheiro `outputs/metrics.json` é calculado pelo pipeline, não preenchido ma
 }
 ```
 
-### Distribuição dos pontos
+### Point distribution
 
-| Cluster | Pontos | Percentagem |
+| Cluster | Points | Percentage |
 |---|---:|---:|
 | 0 | 35 | 11.7% |
 | 1 | 69 | 23.0% |
@@ -217,110 +217,110 @@ O ficheiro `outputs/metrics.json` é calculado pelo pipeline, não preenchido ma
 | 4 | 76 | 25.3% |
 | Total | 300 | 100% |
 
-![Clusters e centroides](docs/clusters.png)
+![Clusters and centroids](docs/clusters.png)
 
-![Silhouette por amostra](docs/silhouette.png)
+![Silhouette per sample](docs/silhouette.png)
 
-## 8. Evidências e artefatos
+## 8. Evidence and artifacts
 
-| Artefato | Finalidade |
+| Artifact | Purpose |
 |---|---|
-| [points.csv](data/raw/points.csv) | Dataset sintético gerado pelo pipeline. |
-| [metrics.json](outputs/metrics.json) | Resultado obrigatório da correção. |
-| [artifacts_manifest.json](outputs/artifacts_manifest.json) | Data UTC, versões, contagens e hashes SHA-256. |
-| [kmeans.pkl](models/kmeans.pkl) | Modelo treinado e scaler serializados com joblib. |
-| [analysis.ipynb](notebooks/analysis.ipynb) | Análise independente, visualização e comparação de métricas. |
-| [relatorio.docx](docs/relatorio.docx) | Relatório académico editável. |
-| [relatorio.pdf](docs/relatorio.pdf) | Relatório para consulta. |
-| [relatorio-template.docx](docs/relatorio-template.docx) | Base permanente para personalização do relatório. |
-| [dashboard.html](docs/dashboard.html) | Painel HTML com resultados, gráficos, arquiteturas e links. |
+| [points.csv](data/raw/points.csv) | Synthetic dataset generated by the pipeline. |
+| [metrics.json](outputs/metrics.json) | Required output for grading. |
+| [artifacts_manifest.json](outputs/artifacts_manifest.json) | UTC date, versions, counts and SHA-256 hashes. |
+| [kmeans.pkl](models/kmeans.pkl) | Trained model and scaler serialized with joblib. |
+| [analysis.ipynb](notebooks/analysis.ipynb) | Independent analysis, visualization and metric comparison. |
+| [relatorio.docx](docs/relatorio.docx) | Editable academic report. |
+| [relatorio.pdf](docs/relatorio.pdf) | Report for reference. |
+| [relatorio-template.docx](docs/relatorio-template.docx) | Permanent base for customizing the report. |
+| [dashboard.html](docs/dashboard.html) | HTML panel with results, charts, architectures and links. |
 
-O dashboard é estático e incorpora as imagens, podendo ser aberto no navegador sem servidor. Os links relativos para outros ficheiros funcionam quando a estrutura do projeto é mantida. A visualização HTML pode exigir descarregar o ficheiro ao consultar diretamente pelo GitHub. GitHub Pages é uma opção de publicação, mas não é requisito nem está configurado neste projeto.
+The dashboard is static and embeds the images, so it can be opened in a browser without a server. Relative links to other files work as long as the project structure is preserved. Viewing the HTML may require downloading the file when browsing directly on GitHub. GitHub Pages is a publishing option, but it is not required and is not configured in this project.
 
-O notebook deve ser executado separadamente com o kernel da `.venv`, após a geração de dados e métricas. Os diagramas são estáticos e podem ser editados com Graphviz.
+The notebook must be run separately with the `.venv` kernel, after generating the data and metrics. The diagrams are static and can be edited with Graphviz.
 
-### Regeneração e rastreabilidade
+### Regeneration and traceability
 
-O script de artefatos verifica que as métricas recalculadas correspondem ao JSON atual, depois registra os hashes dos dados, métricas, gráficos, arquitetura original e modelo. O relatório e o dashboard validam esses hashes antes de utilizar as evidências. O manifesto é uma verificação de consistência local, não uma assinatura digital.
+The artifacts script checks that the recomputed metrics match the current JSON, then records the hashes of the data, metrics, charts, original architecture and model. The report and the dashboard validate these hashes before using the evidence. The manifest is a local consistency check, not a digital signature.
 
-O modelo serializado contém o KMeans e o scaler necessários à predição. Carregue somente ficheiros joblib confiáveis; a desserialização de ficheiros não confiáveis é insegura.
+The serialized model contains the KMeans model and the scaler needed for prediction. Only load trusted joblib files; deserializing untrusted files is unsafe.
 
-Para editar permanentemente o relatório, altere o texto estático e a formatação no template, preservando a estrutura e os parágrafos identificados pelo gerador. As saídas Word e PDF são sobrescritas. Feche os documentos antes de regenerá-los no Windows. O PDF utiliza o mesmo conteúdo, mas é renderizado por ReportLab e não replica necessariamente toda a formatação avançada do Word.
+To permanently edit the report, change the static text and formatting in the template, preserving the structure and the paragraphs identified by the generator. The Word and PDF outputs are overwritten. Close the documents before regenerating them on Windows. The PDF uses the same content but is rendered by ReportLab and does not necessarily replicate all of Word's advanced formatting.
 
-## 9. Testes
+## 9. Tests
 
 ```bash
 python -m unittest discover -s tests -v
 ```
 
-| Teste | Validação |
+| Test | Validation |
 |---|---|
-| test_load_data | Dimensões e valores finitos. |
-| test_scaling | Média, desvio padrão e transformação inversa. |
-| test_train | Número de clusters e formato dos centroides. |
-| test_evaluation | Métricas de referência. |
-| test_prediction | Cluster e distância do ponto de teste. |
-| test_centroid_prediction | Distância nula ao centroide. |
-| test_main | Execução completa em diretório temporário. |
+| test_load_data | Dimensions and finite values. |
+| test_scaling | Mean, standard deviation and inverse transform. |
+| test_train | Number of clusters and shape of the centroids. |
+| test_evaluation | Reference metrics. |
+| test_prediction | Cluster and distance of the test point. |
+| test_centroid_prediction | Zero distance to the centroid. |
+| test_main | Full run in a temporary directory. |
 
-Na validação local, os sete testes passaram. Uma nova execução deve ser realizada após alterar parâmetros, dados ou dependências.
+In local validation, all seven tests passed. A new run should be performed after changing parameters, data or dependencies.
 
-## 10. Docker (opcional)
+## 10. Docker (optional)
 
 ```powershell
 docker build -t mlops-pipeline .
 docker run --rm -v "${PWD}/outputs:/app/outputs" mlops-pipeline
 ```
 
-O contêiner utiliza Python 3.12 e executa apenas a geração de dados e o pipeline obrigatório. O volume preserva o JSON. Não executa a geração de relatórios ou o dashboard. Caso utilize Docker para atualizar o JSON, regenere as evidências no ambiente local antes de gerar documentação complementar.
+The container uses Python 3.12 and runs only the data generation and the required pipeline. The volume preserves the JSON. It does not run report generation or the dashboard. If you use Docker to update the JSON, regenerate the evidence in the local environment before generating supplementary documentation.
 
-## 11. Integração contínua (CI)
+## 11. Continuous Integration (CI)
 
-O [workflow](.github/workflows/ci.yml) é acionado em pushes e pull requests da branch `main`. Executa em Ubuntu com Python 3.12, instala as dependências principais, gera os dados, executa o pipeline, executa os testes e disponibiliza `metrics.json` como artefato do run.
+The [workflow](.github/workflows/ci.yml) is triggered on pushes and pull requests to the `main` branch. It runs on Ubuntu with Python 3.12, installs the main dependencies, generates the data, runs the pipeline, runs the tests and publishes `metrics.json` as a run artifact.
 
-A CI valida o núcleo obrigatório. Não gera nem publica automaticamente os relatórios, o dashboard ou GitHub Pages. Consulte a aba **Actions** após a publicação para verificar o estado real da execução.
+CI validates the required core. It does not automatically generate or publish the reports, the dashboard or GitHub Pages. Check the **Actions** tab after publishing to verify the actual run status.
 
-## 12. Dependências
+## 12. Dependencies
 
-| Dependência | Versão | Uso |
+| Dependency | Version | Use |
 |---|---|---|
-| numpy | 2.3.5 | Arrays e geração sintética |
-| pandas | 2.2.3 | CSV e manipulação de dados |
-| scikit-learn | 1.8.0 | StandardScaler, KMeans e métricas |
-| geopy | 2.5.0 | Distância geodésica |
-| matplotlib | 3.10.8 | Gráficos |
-| joblib | 1.5.3 | Serialização |
-| ipykernel | 7.4.0 | Kernel do notebook |
-| python-docx | 1.2.0 | Geração Word |
-| reportlab | 4.4.9 | Geração PDF |
+| numpy | 2.3.5 | Arrays and synthetic generation |
+| pandas | 2.2.3 | CSV and data manipulation |
+| scikit-learn | 1.8.0 | StandardScaler, KMeans and metrics |
+| geopy | 2.5.0 | Geodesic distance |
+| matplotlib | 3.10.8 | Charts |
+| joblib | 1.5.3 | Serialization |
+| ipykernel | 7.4.0 | Notebook kernel |
+| python-docx | 1.2.0 | Word generation |
+| reportlab | 4.4.9 | PDF generation |
 
-As quatro primeiras constam de `requirements.txt`; as demais são complementares e estão em `requirements-extras.txt`.
+The first four are listed in `requirements.txt`; the rest are supplementary and listed in `requirements-extras.txt`.
 
-## 13. Limitações e interpretação
+## 13. Limitations and interpretation
 
-- Inércia: soma de distâncias quadráticas aos centroides no espaço normalizado.
-- Silhouette: mede coesão e separação entre grupos; 0.291 indica separação limitada e não representa acurácia.
-- Os dados são sintéticos e as métricas são calculadas no conjunto utilizado no treino.
-- As distâncias são geodésicas, não distâncias rodoviárias.
-- O estudo demonstra modularização e reprodutibilidade, não otimização logística real nem implantação de um serviço de inferência.
+- Inertia: sum of squared distances to the centroids in the normalized space.
+- Silhouette: measures cohesion and separation between groups; 0.291 indicates limited separation and does not represent accuracy.
+- The data is synthetic and the metrics are computed on the set used for training.
+- The distances are geodesic, not road distances.
+- The study demonstrates modularization and reproducibility, not real logistics optimization or deployment of an inference service.
 
-## 14. Entrega e correção automática
+## 14. Submission and automatic grading
 
-O professor requer o repositório público `mlops-pipeline`, branch `main` e o acesso ao resultado:
+The instructor requires the public repository `mlops-pipeline`, the `main` branch and access to the result:
 
-[JSON para correção automática](https://raw.githubusercontent.com/fvando/mlops-pipeline/main/outputs/metrics.json)
+[JSON for automatic grading](https://raw.githubusercontent.com/fvando/mlops-pipeline/main/outputs/metrics.json)
 
-Antes da submissão:
+Before submitting:
 
-- Executar `python run_pipeline.py` e verificar as métricas e os testes.
-- Verificar com `git status` se os ficheiros necessários estão presentes e se o ambiente virtual não está incluído.
-- Publicar os ficheiros na branch main.
-- Confirmar o acesso público ao JSON.
-- Informar ao professor o username **fvando** e o endereço do repositório.
+- Run `python run_pipeline.py` and check the metrics and the tests.
+- Check with `git status` that the required files are present and the virtual environment is not included.
+- Publish the files to the main branch.
+- Confirm public access to the JSON.
+- Tell the instructor the username **fvando** and the repository address.
 
-## Referências
+## References
 
-- Vídeo 054 — Avaliação de Desempenho, enunciado e demonstração da atividade.
-- [Template Cookiecutter do professor](https://github.com/weslleymoura/mlops-template).
-- [Scikit-learn — documentação](https://scikit-learn.org/stable/).
-- [GeoPy — documentação](https://geopy.readthedocs.io/).
+- Video 054 — Performance Assessment, assignment statement and activity demonstration.
+- [Instructor's Cookiecutter template](https://github.com/weslleymoura/mlops-template).
+- [Scikit-learn — documentation](https://scikit-learn.org/stable/).
+- [GeoPy — documentation](https://geopy.readthedocs.io/).

@@ -18,41 +18,41 @@ ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
 REFERENCE = {"inertia": 189.224, "silhouette_score": .291, "n_clusters": 5, "cluster": 4, "distance_km": 12.3773}
 KEYS = ["inertia", "silhouette_score", "n_clusters", "cluster", "distance_km"]
-LABELS = ["Inércia", "Silhouette", "Clusters", "Cluster previsto", "Distância (km)"]
+LABELS = ["Inertia", "Silhouette", "Clusters", "Predicted cluster", "Distance (km)"]
 
 def evidence():
     data = json.loads((ROOT / "outputs/artifacts_manifest.json").read_text(encoding="utf-8"))
     for name, digest in data["sha256"].items():
         if hashlib.sha256((ROOT / name).read_bytes()).hexdigest() != digest:
-            raise ValueError(f"Artefato desatualizado: {name}. Execute python run_pipeline.py.")
+            raise ValueError(f"Outdated artifact: {name}. Run python run_pipeline.py.")
     actual = json.loads((ROOT / "outputs/metrics.json").read_text(encoding="utf-8"))
     if actual != data["metrics"]:
-        raise ValueError("Métricas divergentes do manifesto.")
+        raise ValueError("Metrics diverge from the manifest.")
     return data, {**actual["metrics"], **actual["sample_prediction"]}
 
 def main(tests_passed=False):
     data, actual = evidence()
     same = all(actual[k] == REFERENCE[k] for k in KEYS)
-    rows = [["Métrica", "Referência", "Obtido"]] + [[label, str(REFERENCE[key]), str(actual[key])] for key,label in zip(KEYS,LABELS)]
-    summary = "Todos os valores coincidem com a referência." if same else "Há diferenças em relação à referência; verificar parâmetros e ambiente."
+    rows = [["Metric", "Reference", "Obtained"]] + [[label, str(REFERENCE[key]), str(actual[key])] for key,label in zip(KEYS,LABELS)]
+    summary = "All values match the reference." if same else "There are differences from the reference; check parameters and environment."
     versions = ", ".join(f"{k} {v}" for k,v in data["versions"].items())
     score = actual["silhouette_score"]
-    quality = ("separação limitada" if score < .5 else "separação mais pronunciada") if score >= 0 else "possíveis atribuições inadequadas"
-    methodology = f"O conjunto contém {data['points']} pares latitude/longitude. O StandardScaler normaliza as variáveis; o KMeans agrupa os pontos em {actual['n_clusters']} regiões. A avaliação usa os dados de treino."
-    interpretation = f"A inércia representa a soma das distâncias quadráticas aos centroides no espaço normalizado. Silhouette de {score} sugere {quality}; não representa acurácia."
+    quality = ("limited separation" if score < .5 else "more pronounced separation") if score >= 0 else "possibly inadequate assignments"
+    methodology = f"The dataset contains {data['points']} latitude/longitude pairs. StandardScaler normalizes the variables; KMeans groups the points into {actual['n_clusters']} regions. The evaluation uses the training data."
+    interpretation = f"Inertia represents the sum of squared distances to the centroids in the normalized space. A silhouette of {score} suggests {quality}; it does not represent accuracy."
     lat,lng = data["test_point"]
-    prediction = f"A predição para ({lat}; {lng}) selecionou o cluster {actual['cluster']}, com distância geodésica de {actual['distance_km']} km ao centroide."
-    counts = "Distribuição: " + "; ".join(f"cluster {k}: {v}" for k,v in data["cluster_counts"].items()) + " pontos."
-    validation = "Testes automatizados concluídos com sucesso nesta execução." if tests_passed else "Testes não executados por este script; consulte a execução do pipeline completo."
-    runtime = f"Artefatos gerados em {data['generated_at']} (UTC). Python {data['python']}. Bibliotecas: {versions}."
+    prediction = f"The prediction for ({lat}; {lng}) selected cluster {actual['cluster']}, with a geodesic distance of {actual['distance_km']} km to the centroid."
+    counts = "Distribution: " + "; ".join(f"cluster {k}: {v}" for k,v in data["cluster_counts"].items()) + " points."
+    validation = "Automated tests completed successfully in this run." if tests_passed else "Tests not run by this script; see the full pipeline execution."
+    runtime = f"Artifacts generated at {data['generated_at']} (UTC). Python {data['python']}. Libraries: {versions}."
     d = Document(DOCS / "relatorio-template.docx")
     # Preserve the template's styles and layout; replace only the run-specific content.
     phrases = {
-        "O conjunto sintético contém":methodology,
-        "A inércia representa":interpretation+" "+summary,
-        "Figura 2. Pontos":f"Figura 2. Pontos, {actual['n_clusters']} clusters, centroides (X) e ponto de teste (estrela).",
-        "A predição para":prediction+" "+counts,
-        "Sete testes automatizados":validation+" "+runtime,
+        "The synthetic dataset contains":methodology,
+        "Inertia represents":interpretation+" "+summary,
+        "Figure 2. Points":f"Figure 2. Points, {actual['n_clusters']} clusters, centroids (X) and test point (star).",
+        "The prediction for":prediction+" "+counts,
+        "Seven automated tests":validation+" "+runtime,
     }
     for p in d.paragraphs:
         for prefix,value in phrases.items():
@@ -110,9 +110,9 @@ def main(tests_passed=False):
         SimpleDocTemplate(str(temp/"relatorio.pdf"),pagesize=letter,topMargin=60,bottomMargin=60,leftMargin=72,rightMargin=72).build(flow)
         for name in ("relatorio.docx","relatorio.pdf"):
             (temp/name).replace(DOCS/name)
-    print("Relatórios regenerados:", DOCS / "relatorio.docx", DOCS / "relatorio.pdf")
+    print("Reports regenerated:", DOCS / "relatorio.docx", DOCS / "relatorio.pdf")
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser()
-    parser.add_argument("--tests-passed",action="store_true",help="Usado pelo orquestrador após testes aprovados.")
+    parser.add_argument("--tests-passed",action="store_true",help="Used by the orchestrator after tests pass.")
     main(parser.parse_args().tests_passed)

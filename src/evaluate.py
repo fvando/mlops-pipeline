@@ -5,17 +5,17 @@ from sklearn.metrics import silhouette_score
 
 def evaluate_model(model: KMeans, features: np.ndarray) -> dict:
     """
-    Avalia o modelo treinado e retorna um dicionário com as métricas.
+    Evaluate the trained model and return a dictionary with the metrics.
 
-    Parâmetros:
-        model: modelo KMeans treinado
-        features: array numpy normalizado usado no treino
+    Parameters:
+        model: trained KMeans model
+        features: normalized numpy array used in training
 
-    Retorna:
-        Dicionário com as chaves:
-        - 'inertia': float — soma das distâncias quadráticas ao centróide mais próximo
-        - 'silhouette_score': float — qualidade dos clusters (entre -1 e 1, maior é melhor)
-        - 'n_clusters': int — número de clusters do modelo
+    Returns:
+        Dictionary with the keys:
+        - 'inertia': float — sum of squared distances to the nearest centroid
+        - 'silhouette_score': float — cluster quality (between -1 and 1, higher is better)
+        - 'n_clusters': int — number of clusters in the model
     """
     return {
         "inertia": round(float(model.inertia_), 4),

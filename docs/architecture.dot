@@ -2,19 +2,19 @@ digraph pipeline {
   graph [rankdir=TB, bgcolor="white", pad=.25, nodesep=.35, ranksep=.45];
   node [shape=box, style="rounded,filled", fontname="Arial", fontsize=11, color="#64748b", fillcolor="#f1f5f9"];
   edge [color="#64748b", fontname="Arial", fontsize=10];
-  generate [label="generate_data.py\n300 pontos sintéticos"];
+  generate [label="generate_data.py\n300 synthetic points"];
   csv [label="data/raw/points.csv"];
-  main [label="main.py\nOrquestração", fillcolor="#dbeafe"];
+  main [label="main.py\nOrchestration", fillcolor="#dbeafe"];
   data [label="src/data.py\nCSV + StandardScaler"];
   train [label="src/train.py\nKMeans (k=5)"];
-  evaluate [label="src/evaluate.py\nInércia + Silhouette"];
-  predict [label="src/predict.py\nCluster + distância geodésica"];
+  evaluate [label="src/evaluate.py\nInertia + Silhouette"];
+  predict [label="src/predict.py\nCluster + geodesic distance"];
   json [label="outputs/metrics.json", fillcolor="#dcfce7"];
   generate -> csv -> data;
-  main -> data [style=dashed,label="chama"];
+  main -> data [style=dashed,label="calls"];
   data -> train [label="features"];
-  train -> evaluate [label="modelo"];
-  train -> predict [label="modelo"];
+  train -> evaluate [label="model"];
+  train -> predict [label="model"];
   data -> predict [label="scaler"];
   evaluate -> json; predict -> json;
   {rank=same; evaluate; predict;}

@@ -27,7 +27,7 @@ def main():
     computed = {"metrics": evaluate_model(model, features), "sample_prediction": predict(model, scaler, -23.55, -46.63)}
     metrics_path = ROOT / "outputs/metrics.json"
     if json.loads(metrics_path.read_text()) != computed:
-        raise ValueError("Métricas desatualizadas: execute python main.py antes dos complementos.")
+        raise ValueError("Outdated metrics: run python main.py before the supplementary scripts.")
     docs = ROOT / "docs"
     docs.mkdir(exist_ok=True)
     models = ROOT / "models"
@@ -44,9 +44,9 @@ def main():
         ax.scatter(centers[i,1], centers[i,0], marker="X", s=130, color=color, edgecolor="black")
     result = predict(model, scaler, -23.55, -46.63)
     center = centers[result["cluster"]]
-    ax.scatter(-46.63, -23.55, marker="*", s=200, color="black", label="Ponto de teste", zorder=5)
-    ax.plot([-46.63, center[1]], [-23.55, center[0]], "k--", label=f"Distância: {result['distance_km']} km")
-    ax.set(title="Regiões de entrega: KMeans", xlabel="Longitude (°)", ylabel="Latitude (°)")
+    ax.scatter(-46.63, -23.55, marker="*", s=200, color="black", label="Test point", zorder=5)
+    ax.plot([-46.63, center[1]], [-23.55, center[0]], "k--", label=f"Distance: {result['distance_km']} km")
+    ax.set(title="Delivery regions: KMeans", xlabel="Longitude (°)", ylabel="Latitude (°)")
     ax.legend(fontsize=8, loc="best"); ax.grid(alpha=.2)
     fig.tight_layout(); fig.savefig(docs / "clusters.png", dpi=180); plt.close(fig)
     vals = silhouette_samples(features, model.labels_)
@@ -55,8 +55,8 @@ def main():
     for i, color in enumerate(colors):
         v = np.sort(vals[model.labels_ == i]); ax.barh(np.arange(y, y+len(v)), v, height=1, color=color, label=f"Cluster {i}")
         y += len(v)+5
-    ax.axvline(vals.mean(), linestyle="--", color="black", label=f"Média: {vals.mean():.3f}")
-    ax.set(title="Silhouette por amostra", xlabel="Coeficiente silhouette", ylabel="Amostras agrupadas", xlim=(-1,1))
+    ax.axvline(vals.mean(), linestyle="--", color="black", label=f"Mean: {vals.mean():.3f}")
+    ax.set(title="Silhouette per sample", xlabel="Silhouette coefficient", ylabel="Grouped samples", xlim=(-1,1))
     ax.legend(fontsize=8); fig.tight_layout(); fig.savefig(docs / "silhouette.png", dpi=180); plt.close(fig)
     files = ["data/raw/points.csv", "outputs/metrics.json", "docs/clusters.png", "docs/silhouette.png", "docs/architecture.png", "models/kmeans.pkl"]
     evidence = {

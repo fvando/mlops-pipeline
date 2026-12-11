@@ -6,30 +6,30 @@ from typing import Tuple
 
 def load_data(filepath: str) -> np.ndarray:
     """
-    Carrega pontos lat/lng de um arquivo CSV.
+    Load lat/lng points from a CSV file.
 
-    O CSV deve ter colunas 'lat' e 'lng'.
-    Retorna um array numpy de shape (n, 2).
+    The CSV must have 'lat' and 'lng' columns.
+    Returns a numpy array of shape (n, 2).
 
-    Parâmetros:
-        filepath: caminho para o arquivo CSV
+    Parameters:
+        filepath: path to the CSV file
 
-    Retorna:
-        np.ndarray de shape (n, 2)
+    Returns:
+        np.ndarray of shape (n, 2)
     """
     return pd.read_csv(filepath)[["lat", "lng"]].to_numpy(dtype=float)
 
 
 def prepare_features(points: np.ndarray) -> Tuple[np.ndarray, StandardScaler]:
     """
-    Normaliza os features usando StandardScaler.
+    Normalize the features using StandardScaler.
 
-    Parâmetros:
-        points: array numpy de shape (n, 2) com lat/lng
+    Parameters:
+        points: numpy array of shape (n, 2) with lat/lng
 
-    Retorna:
-        Tupla (features_normalizados, scaler)
-        O scaler deve ser guardado para inverter a transformação depois.
+    Returns:
+        Tuple (normalized_features, scaler)
+        The scaler must be kept to invert the transformation later.
     """
     scaler = StandardScaler()
     features = scaler.fit_transform(points)

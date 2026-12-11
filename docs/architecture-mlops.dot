@@ -1,30 +1,30 @@
 digraph mlops {
- graph [rankdir=TB, bgcolor="#ffffff", pad=.28, nodesep=.32, ranksep=.44, fontname="Arial", label="MLOps | Arquitetura completa", labelloc=t, fontsize=20];
+ graph [rankdir=TB, bgcolor="#ffffff", pad=.28, nodesep=.32, ranksep=.44, fontname="Arial", label="MLOps | Complete architecture", labelloc=t, fontsize=20];
  node [shape=box, style="rounded,filled", fillcolor="#f8fafc", color="#64748b", fontname="Arial", fontsize=11, margin=".16,.10"];
  edge [color="#64748b", fontname="Arial", fontsize=9];
- runner [label="run_pipeline.py\nOrquestração sequencial",fillcolor="#dbeafe"];
- subgraph cluster_core {label="01  Pipeline obrigatório";color="#93c5fd";style=rounded;labeljust=l;fontsize=12;
+ runner [label="run_pipeline.py\nSequential orchestration",fillcolor="#dbeafe"];
+ subgraph cluster_core {label="01  Required pipeline";color="#93c5fd";style=rounded;labeljust=l;fontsize=12;
  gen [label="generate_data.py"]; csv [label="data/raw/points.csv",shape=note]; main [label="main.py\ndata → train → evaluate + predict"]; metrics [label="outputs/metrics.json",shape=note,fillcolor="#dcfce7"];
  gen -> csv -> main -> metrics;
  }
- subgraph cluster_extras {label="02  Evidências complementares";color="#c4b5fd";style=rounded;labeljust=l;fontsize=12;
- artifacts [label="scripts/generate_artifacts.py\nReutiliza módulos e verifica métricas"]; model [label="models/kmeans.pkl\nModelo + scaler",shape=note]; plots [label="Gráficos PNG\nClusters + Silhouette",shape=note]; manifest [label="artifacts_manifest.json\nVersões, contagens e hashes",shape=note];
+ subgraph cluster_extras {label="02  Supporting evidence";color="#c4b5fd";style=rounded;labeljust=l;fontsize=12;
+ artifacts [label="scripts/generate_artifacts.py\nReuses modules and verifies metrics"]; model [label="models/kmeans.pkl\nModel + scaler",shape=note]; plots [label="PNG charts\nClusters + Silhouette",shape=note]; manifest [label="artifacts_manifest.json\nVersions, counts and hashes",shape=note];
  artifacts -> model; artifacts -> plots; artifacts -> manifest;
  {rank=same;model;plots;manifest}
  }
  runner -> gen [label="1"];
  metrics -> artifacts [label="2"];
- tests [label="03  unittest\n7 testes de validação",fillcolor="#fef3c7"];
- failure [label="Falha: interromper",fillcolor="#fee2e2"];
- artifacts -> tests [label="3"]; tests -> failure [label="falha"];
- subgraph cluster_docs {label="04  Documentação e consulta"; color="#86efac";style=rounded;labeljust=l;fontsize=12;
+ tests [label="03  unittest\n7 validation tests",fillcolor="#fef3c7"];
+ failure [label="Failure: stop",fillcolor="#fee2e2"];
+ artifacts -> tests [label="3"]; tests -> failure [label="failure"];
+ subgraph cluster_docs {label="04  Documentation and reference"; color="#86efac";style=rounded;labeljust=l;fontsize=12;
  report [label="generate_report.py"]; dashboard [label="generate_dashboard.py"]; doc [label="Word + PDF",shape=note,fillcolor="#dcfce7"]; html [label="docs/dashboard.html",shape=note,fillcolor="#dcfce7"];
  report -> doc; report -> dashboard [label="5"]; dashboard -> html;
  }
- tests -> report [label="4 · aprovado"]; manifest -> report [style=dashed]; manifest -> dashboard [style=dashed];
- notebook [label="Notebook independente\nanalysis.ipynb",fillcolor="#f1f5f9"]; csv -> notebook [style=dashed];
- docker [label="Docker\nGeração + main.py"]; ci [label="GitHub Actions\nGeração + main.py + testes"]; github [label="GitHub público\nCódigo e evidências versionadas", fillcolor="#e0e7ff"];
- docker -> main [style=dashed,label="execução alternativa"]; ci -> main [style=dashed]; ci -> tests [style=dashed];
+ tests -> report [label="4 · passed"]; manifest -> report [style=dashed]; manifest -> dashboard [style=dashed];
+ notebook [label="Independent notebook\nanalysis.ipynb",fillcolor="#f1f5f9"]; csv -> notebook [style=dashed];
+ docker [label="Docker\nGeneration + main.py"]; ci [label="GitHub Actions\nGeneration + main.py + tests"]; github [label="Public GitHub\nVersioned code and evidence", fillcolor="#e0e7ff"];
+ docker -> main [style=dashed,label="alternate execution"]; ci -> main [style=dashed]; ci -> tests [style=dashed];
  metrics -> github [style=dashed]; doc -> github [style=dashed]; html -> github [style=dashed];
  {rank=same;runner;docker;ci}
 }
