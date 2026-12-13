@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-11T17:15:58+00:00",
-  "python": "3.10.8",
+  "generated_at": "2026-12-11T17:30:29+00:00",
+  "python": "3.12.10",
   "versions": {
-    "numpy": "1.26.4",
+    "numpy": "2.3.5",
     "pandas": "2.2.3",
-    "scikit-learn": "1.5.2",
-    "geopy": "2.4.1",
-    "joblib": "1.4.2",
-    "matplotlib": "3.10.1"
+    "scikit-learn": "1.8.0",
+    "geopy": "2.5.0",
+    "joblib": "1.5.3",
+    "matplotlib": "3.10.8"
   },
   "points": 300,
   "cluster_counts": {
@@ -35,9 +35,9 @@
   "sha256": {
     "data/raw/points.csv": "f4d44be5187917d54894ace768cca1453b5bd6dadc9ced6fff1b80d80589fdd9",
     "outputs/metrics.json": "8e51132d4c8149c03b89844f10189255e8af4ce6b981d6bd6d3a1d00133c5ecb",
-    "docs/clusters.png": "135aea042f607553277c4ede140ffc4171cde6cf625d19fab3bfd588b10588e3",
-    "docs/silhouette.png": "d9e9c2c791f9e9cf85d17c5663e06410bbea0d766feb822ddbd6b530082890ba",
+    "docs/clusters.png": "7211f91b9f818986d18bbb40d8b0930fbf6b9be9cfe405ed316be2d4feae5393",
+    "docs/silhouette.png": "bd26f6dd5d43019eedc9ad78e40a5c9352af634294dbf64ed37f3e4b925d0b0f",
     "docs/architecture.png": "10350310bbdf974c1e4feac152414f73e1f94431170ec1c8924588a6f7b1982d",
-    "models/kmeans.pkl": "d11d54adb5961ea073a53af71c09f8439af1118a8323e791b18faa2a8fd06c49"
+    "models/kmeans.pkl": "a27a3b6fdf6b50a99288ddddb76bce39056865dd7333d21e910e9de1b757714c"
   }
 }

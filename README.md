@@ -6,7 +6,7 @@ Modular implementation of a Machine Learning pipeline for clustering geographic 
 
 **GitHub:** [fvando/mlops-pipeline](https://github.com/fvando/mlops-pipeline)
 
-[PDF Report](docs/relatorio.pdf) · [Word Report](docs/relatorio.docx) · [HTML Dashboard](docs/dashboard.html) · [Notebook](notebooks/analysis.ipynb) · [Metrics JSON](outputs/metrics.json)
+[PDF Report](docs/report.pdf) · [Word Report](docs/report.docx) · [HTML Dashboard](docs/dashboard.html) · [Notebook](notebooks/analysis.ipynb) · [Metrics JSON](outputs/metrics.json)
 
 ## 1. Objective and scope
 
@@ -54,9 +54,9 @@ mlops-pipeline/
 │   ├── architecture-mlops.svg
 │   ├── clusters.png
 │   ├── silhouette.png
-│   ├── relatorio-template.docx
-│   ├── relatorio.docx
-│   ├── relatorio.pdf
+│   ├── report-template.docx
+│   ├── report.docx
+│   ├── report.pdf
 │   └── dashboard.html
 ├── models/
 │   └── kmeans.pkl
@@ -230,9 +230,9 @@ The `outputs/metrics.json` file is computed by the pipeline, not filled in manua
 | [artifacts_manifest.json](outputs/artifacts_manifest.json) | UTC date, versions, counts and SHA-256 hashes. |
 | [kmeans.pkl](models/kmeans.pkl) | Trained model and scaler serialized with joblib. |
 | [analysis.ipynb](notebooks/analysis.ipynb) | Independent analysis, visualization and metric comparison. |
-| [relatorio.docx](docs/relatorio.docx) | Editable academic report. |
-| [relatorio.pdf](docs/relatorio.pdf) | Report for reference. |
-| [relatorio-template.docx](docs/relatorio-template.docx) | Permanent base for customizing the report. |
+| [report.docx](docs/report.docx) | Editable academic report. |
+| [report.pdf](docs/report.pdf) | Report for reference. |
+| [report-template.docx](docs/report-template.docx) | Permanent base for customizing the report. |
 | [dashboard.html](docs/dashboard.html) | HTML panel with results, charts, architectures and links. |
 
 The dashboard is static and embeds the images, so it can be opened in a browser without a server. Relative links to other files work as long as the project structure is preserved. Viewing the HTML may require downloading the file when browsing directly on GitHub. GitHub Pages is a publishing option, but it is not required and is not configured in this project.

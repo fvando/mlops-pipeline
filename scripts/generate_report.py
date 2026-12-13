@@ -45,7 +45,7 @@ def main(tests_passed=False):
     counts = "Distribution: " + "; ".join(f"cluster {k}: {v}" for k,v in data["cluster_counts"].items()) + " points."
     validation = "Automated tests completed successfully in this run." if tests_passed else "Tests not run by this script; see the full pipeline execution."
     runtime = f"Artifacts generated at {data['generated_at']} (UTC). Python {data['python']}. Libraries: {versions}."
-    d = Document(DOCS / "relatorio-template.docx")
+    d = Document(DOCS / "report-template.docx")
     # Preserve the template's styles and layout; replace only the run-specific content.
     phrases = {
         "The synthetic dataset contains":methodology,
@@ -110,11 +110,11 @@ def main(tests_passed=False):
             flow.append(Paragraph(escape(p.text),styles[style]))
     with TemporaryDirectory(dir=DOCS) as temp:
         temp=Path(temp)
-        d.save(temp/"relatorio.docx")
-        SimpleDocTemplate(str(temp/"relatorio.pdf"),pagesize=letter,topMargin=60,bottomMargin=60,leftMargin=72,rightMargin=72).build(flow)
-        for name in ("relatorio.docx","relatorio.pdf"):
+        d.save(temp/"report.docx")
+        SimpleDocTemplate(str(temp/"report.pdf"),pagesize=letter,topMargin=60,bottomMargin=60,leftMargin=72,rightMargin=72).build(flow)
+        for name in ("report.docx","report.pdf"):
             (temp/name).replace(DOCS/name)
-    print("Reports regenerated:", DOCS / "relatorio.docx", DOCS / "relatorio.pdf")
+    print("Reports regenerated:", DOCS / "report.docx", DOCS / "report.pdf")
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser()
